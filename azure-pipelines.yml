@@ -24,10 +24,10 @@ steps:
   displayName: Build an image
   inputs:
     containerregistrytype: 'Azure Container Registry'
-    azureSubscriptionEndpoint: 'bala'
-    azureContainerRegistry: '{"loginServer":"skillitacr20261109.azurecr.io","id":"/subscriptions/64c1a95b-eafc-4376-936a-eb697b18a0c7/resourceGroups/RG-ACR/providers/Microsoft.ContainerRegistry/registries/skillitacr20261109"}'
+    azureSubscriptionEndpoint: 'Temp'
+    azureContainerRegistry: '{"loginServer":"bala07.azurecr.io","id":"/subscriptions/a2b28c85-1948-4263-90ca-bade2bac4df4/resourceGroups/kml_rg_main-a9f0526bc91242d2/providers/Microsoft.ContainerRegistry/registries/bala07"}'
     dockerFile: 'Dockerfile'
-    imageName: 'bala-python-yaml:$(Build.BuildId)'
+    imageName: 'threat-intel-tracker:$(Build.BuildId)'
     command: 'Build an image'
     additionalImageTags: '$(Build.BuildId)'
 
@@ -35,9 +35,9 @@ steps:
   displayName: Push an image
   inputs:
     containerregistrytype: 'Azure Container Registry'
-    azureSubscriptionEndpoint: 'bala'
-    azureContainerRegistry: '{"loginServer":"skillitacr20261109.azurecr.io","id":"/subscriptions/64c1a95b-eafc-4376-936a-eb697b18a0c7/resourceGroups/RG-ACR/providers/Microsoft.ContainerRegistry/registries/skillitacr20261109"}'
+    azureSubscriptionEndpoint: 'Temp'
+    azureContainerRegistry: '{"loginServer":"bala07.azurecr.io","id":"/subscriptions/a2b28c85-1948-4263-90ca-bade2bac4df4/resourceGroups/kml_rg_main-a9f0526bc91242d2/providers/Microsoft.ContainerRegistry/registries/bala07"}'
     dockerFile: 'Dockerfile'
-    imageName: 'bala-python-yaml:$(Build.BuildId)'
+    imageName: 'threat-intel-tracker:$(Build.BuildId)'
     command: 'Push an image'
     additionalImageTags: '$(Build.BuildId)'
