@@ -14,9 +14,12 @@ spec:
       labels:
         app: threat-intel-tracker
     spec:
+      imagePullSecrets:
+        - name: acr-secret
       containers:
         - name: threat-intel-tracker
-          image: bala07.azurecr.io/threat-intel-tracker:<tag>
+          # Use :586 now (exists in ACR), or :latest once your pipeline pushes a 'latest' tag
+          image: bala07.azurecr.io/threat-intel-tracker:586
           imagePullPolicy: Always
           ports:
             - containerPort: 8501
