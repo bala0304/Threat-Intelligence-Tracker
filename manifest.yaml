@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: threat-intel-tracker
+  labels:
+    app: threat-intel-tracker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: threat-intel-tracker
+  template:
+    metadata:
+      labels:
+        app: threat-intel-tracker
+    spec:
+      containers:
+        - name: threat-intel-tracker
+          image: bala07.azurecr.io/threat-intel-tracker:<tag>
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8501
+          env:
+            - name: STREAMLIT_SERVER_PORT
+              value: "8501"
+            - name: STREAMLIT_SERVER_ADDRESS
+              value: "0.0.0.0"
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 512Mi
+          readinessProbe:
+            tcpSocket:
+              port: 8501
+            initialDelaySeconds: 20
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: threat-intel-tracker-svc
+spec:
+  type: LoadBalancer
+  selector:
+    app: threat-intel-tracker
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8501
